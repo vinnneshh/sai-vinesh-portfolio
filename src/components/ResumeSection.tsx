@@ -91,19 +91,26 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onOpenProject }) =
                 key={`${item.role}-${idx}`}
                 className={`${idx === 0 ? 'pb-7' : 'py-7'} grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6`}
               >
-                <div className="sm:col-span-4 text-sm text-[#5C5B57] tabular-nums">
-                  {item.period}
+                <div className="sm:col-span-4 space-y-1">
+                  <div className="text-sm text-[#5C5B57] tabular-nums">
+                    {item.period}
+                  </div>
+                  <div className="text-xs text-[#5C5B57]/85">
+                    {item.category}
+                  </div>
                 </div>
-                <div className="sm:col-span-8 space-y-1.5">
-                  <div className="text-lg font-semibold text-[#141413]">
-                    {item.role}
+                <div className="sm:col-span-8 space-y-2">
+                  <div className="text-lg font-semibold text-[#141413] tabular-nums">
+                    {item.role} | {item.period}
                   </div>
                   <div className="text-sm font-medium text-[#5C5B57]">
                     {item.organization}
                   </div>
-                  <p className="text-sm sm:text-[15px] text-[#383734] leading-relaxed pt-1">
-                    {item.description}
-                  </p>
+                  <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-[#383734] leading-relaxed pt-1">
+                    {item.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}
@@ -123,8 +130,9 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onOpenProject }) =
                 key={`${edu.degree}-${idx}`}
                 className={`${idx === 0 ? 'pb-7' : 'py-7'} grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6`}
               >
-                <div className="sm:col-span-4 text-sm text-[#5C5B57] tabular-nums">
-                  {edu.period}
+                <div className="sm:col-span-4 space-y-1 text-sm text-[#5C5B57] tabular-nums">
+                  <div>{edu.period}</div>
+                  <div>{edu.cgpa}</div>
                 </div>
                 <div className="sm:col-span-8 space-y-1.5">
                   <div className="text-lg font-semibold text-[#141413]">
@@ -133,9 +141,9 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onOpenProject }) =
                   <div className="text-sm font-medium text-[#5C5B57]">
                     {edu.institution}
                   </div>
-                  <p className="text-sm text-[#383734] leading-relaxed pt-1">
-                    {edu.note}
-                  </p>
+                  <div className="text-sm text-[#383734]">
+                    {edu.location}
+                  </div>
                 </div>
               </div>
             ))}
@@ -149,7 +157,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onOpenProject }) =
               Skills &amp; Capabilities
             </h3>
           </div>
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
             {RESUME_DATA.skillsGrouped.map((group) => (
               <div key={group.group} className="space-y-3">
                 <h4 className="text-base font-semibold text-[#141413]">
@@ -175,7 +183,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onOpenProject }) =
             </h3>
           </div>
           <div className="lg:col-span-8 divide-y divide-[#141413]/10 border-b border-[#141413]/10">
-            {PROJECTS.map((project) => (
+            {PROJECTS.filter((project) => project.id !== 'project-06').map((project) => (
               <a
                 key={project.id}
                 href={`/projects/${project.slug}`}

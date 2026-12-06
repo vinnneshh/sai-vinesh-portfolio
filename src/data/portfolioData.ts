@@ -111,7 +111,7 @@ export const PROFILE_DATA = {
     { label: 'Behance', href: 'https://www.behance.net', handle: '/your-portfolio' },
     { label: 'Instagram', href: 'https://www.instagram.com', handle: '@your.handle' },
   ],
-  customResumeUrl: '', // Optional: add a path like '/your-resume.pdf' to override the built-in template PDF download
+  customResumeUrl: '/assets/aistudio/SAIVINESHGOUD_RESUMEE_aeb82c75.pdf',
 };
 
 export const HERO_SCATTERED_TERMS: {
@@ -785,103 +785,70 @@ export const PROJECTS: ProjectCaseStudy[] = [
 
 export const RESUME_DATA = {
   introduction:
-    'Placeholder for your concise professional biography. Summarize your perspective as a brand strategist and creative thinker—how you bridge consumer psychology, cultural insight, and creative direction to build brands with unmistakable clarity.',
+    'A graduate with an interdisciplinary interest in Business, Marketing, and Creative Strategy. Gained practical exposure through independently developed projects involving brand positioning, market research, business planning, and website development. Passionate about transforming ideas into practical solutions while continuously learning and growing in a professional environment.',
   education: [
     {
-      period: 'Year – Year',
-      degree: 'Degree / Program Placeholder (e.g., B.A. / M.A. in Brand Strategy or Communications)',
-      institution: 'University or Institution Name Placeholder',
-      note: 'Placeholder for academic focus, thesis topic, or honors.',
-    },
-    {
-      period: 'Year',
-      degree: 'Certification / Workshop Placeholder',
-      institution: 'Program or School Placeholder',
-      note: 'Placeholder for specialized training in research, positioning, or creative direction.',
+      period: '2022–2026',
+      degree: 'B.Tech – Computer Science & Engineering (AI & ML)',
+      institution: 'Malla Reddy Institute of Technology and Science',
+      location: 'Hyderabad, Telangana',
+      cgpa: 'CGPA: 7.02/10',
     },
   ],
   skillsGrouped: [
     {
       group: 'Brand Strategy',
       items: [
-        'Brand Positioning & Territory Mapping',
-        'Brand Architecture & Portfolio Strategy',
-        'Vision, Mission & Value Frameworks',
-        'Competitive & Cultural Audits',
-        'Unique Selling Proposition (USP)',
+        'Positioning',
+        'STP',
+        'Perceptual Mapping',
+        'Repositioning',
+        'Brand Value & Sustenance',
       ],
     },
     {
-      group: 'Research & Psychology',
+      group: 'Brand Development',
       items: [
-        'Qualitative Audience Research',
-        'Consumer Mindset & Motivation Mapping',
-        'Category Semiotics & Trend Synthesis',
-        'Problem Framing & Insight Distillation',
-        'Brand Perception Analysis',
+        'Brand Identity',
+        'Personality & Archetypes',
+        'Architecture',
+        'Extensions',
+        'Brand Culture',
       ],
     },
     {
-      group: 'Creative & Communication',
+      group: 'Strategic & Creative Thinking',
       items: [
-        'Creative Direction & Art Direction Briefs',
-        'Advertising Campaign Concepting',
-        'Brand Voice & Narrative Systems',
-        'Visual Identity Direction',
-        'Packaging & Experiential Concepts',
+        'Market Analysis',
+        'Value Gap Analysis',
+        'Brand Monitoring',
+        '6M Framework',
+        'Campaign Ideation',
+      ],
+    },
+    {
+      group: 'Digital & Technical Tools',
+      items: [
+        'SEO',
+        'Meta Ads',
+        'Canva',
+        'MS Excel',
+        'Google Sheets',
+        'AI Tools',
       ],
     },
   ],
   experience: [
     {
-      period: 'Year – Present',
-      role: 'Role Title Placeholder (e.g., Independent Brand Strategist)',
-      organization: 'Studio / Freelance / Agency Placeholder',
-      description:
-        'Placeholder for key responsibilities, strategic deliverables, and creative leadership contributions.',
-    },
-    {
-      period: 'Year – Year',
-      role: 'Previous Role / Internship Placeholder',
-      organization: 'Organization Name Placeholder',
-      description:
-        'Placeholder for research support, campaign concepting, and cross-functional collaboration.',
+      period: '2025–2026',
+      category: 'Independent Project & Business Experience',
+      role: 'WEBSITE DEVELOPMENT',
+      organization: 'Digital Brand Development & Business Growth',
+      bullets: [
+        'Identified the opportunity to strengthen the digital presence of local businesses and independently conceptualised and developed websites using AI-assisted tools.',
+        'Successfully marketed and sold website solutions to businesses, applying creative presentation, value communication and sales skills.',
+      ],
     },
   ],
 };
 
-export interface FeedbackItem {
-  id: string;
-  name: string;
-  designation: string;
-  feedbackText: string;
-  avatarUrl?: string;
-  initials: string;
-}
-
-export const FEEDBACK_ITEMS: FeedbackItem[] = [
-  {
-    id: 'feedback-01',
-    name: 'Reviewer Name 01',
-    designation: 'Designation / Creative Director Placeholder',
-    feedbackText:
-      'Placeholder for genuine feedback or mentor observation. Replace this block with real commentary on your strategic thinking, project clarity, or creative direction.',
-    initials: 'R1',
-  },
-  {
-    id: 'feedback-02',
-    name: 'Reviewer Name 02',
-    designation: 'Designation / Brand Lead Placeholder',
-    feedbackText:
-      'Placeholder for collaborator or educator observation. Highlight how your research, positioning framework, or storytelling stood out during a project.',
-    initials: 'R2',
-  },
-  {
-    id: 'feedback-03',
-    name: 'Reviewer Name 03',
-    designation: 'Designation / Peer or Client Placeholder',
-    feedbackText:
-      'Placeholder for client or team reflection. Add specific notes about your problem-solving approach and brand communication perspective.',
-    initials: 'R3',
-  },
-];

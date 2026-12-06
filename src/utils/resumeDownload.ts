@@ -25,7 +25,7 @@ export function downloadResumePdf(): void {
   if (PROFILE_DATA.customResumeUrl) {
     const link = document.createElement('a');
     link.href = PROFILE_DATA.customResumeUrl;
-    link.download = 'Brand-Strategist-Resume.pdf';
+    link.download = 'Sai-Vinesh-Goud-Resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -33,27 +33,29 @@ export function downloadResumePdf(): void {
   }
 
   const lines: { text: string; size: number; bold?: boolean; gapBefore?: number }[] = [
-    { text: PROFILE_DATA.strategistName, size: 18, bold: true },
-    { text: `${PROFILE_DATA.roleTitle}  |  ${PROFILE_DATA.email}`, size: 10 },
-    { text: 'PROFILE', size: 11, bold: true, gapBefore: 14 },
+    { text: 'SAI VINESH GOUD', size: 18, bold: true },
+    { text: 'Hyderabad, India  |  +91 8712338335  |  sai-vinesh-portfolio.vercel.app', size: 10 },
+    { text: 'PROFESSIONAL SUMMARY', size: 11, bold: true, gapBefore: 14 },
     ...wrapText(RESUME_DATA.introduction, 88).map((line) => ({ text: line, size: 9.5 })),
     { text: 'EDUCATION', size: 11, bold: true, gapBefore: 12 },
     ...RESUME_DATA.education.flatMap((edu) => [
-      { text: `${edu.degree} (${edu.period})`, size: 10, bold: true, gapBefore: 4 },
-      { text: `${edu.institution} — ${edu.note}`, size: 9.5 },
+      { text: `${edu.degree} (${edu.period})  |  ${edu.cgpa}`, size: 10, bold: true, gapBefore: 4 },
+      { text: `${edu.institution} — ${edu.location}`, size: 9.5 },
     ]),
     { text: 'EXPERIENCE', size: 11, bold: true, gapBefore: 12 },
     ...RESUME_DATA.experience.flatMap((exp) => [
-      { text: `${exp.role} — ${exp.organization} (${exp.period})`, size: 10, bold: true, gapBefore: 4 },
-      ...wrapText(exp.description, 88).map((line) => ({ text: line, size: 9.5 })),
+      { text: `${exp.role} | ${exp.period} — ${exp.organization}`, size: 10, bold: true, gapBefore: 4 },
+      ...exp.bullets.flatMap((bullet) =>
+        wrapText(`- ${bullet}`, 88).map((line) => ({ text: line, size: 9.5 }))
+      ),
     ]),
     { text: 'SELECTED CASE STUDIES', size: 11, bold: true, gapBefore: 12 },
-    ...PROJECTS.map((proj) => ({
+    ...PROJECTS.filter((proj) => proj.id !== 'project-06').map((proj) => ({
       text: `${proj.number}. ${proj.title} (${proj.category}, ${proj.year})`,
       size: 9.5,
       gapBefore: 2,
     })),
-    { text: 'CAPABILITIES', size: 11, bold: true, gapBefore: 12 },
+    { text: 'SKILLS', size: 11, bold: true, gapBefore: 12 },
     ...RESUME_DATA.skillsGrouped.map((grp) => ({
       text: `${grp.group}: ${grp.items.join(', ')}`,
       size: 9,
@@ -103,7 +105,7 @@ export function downloadResumePdf(): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Brand-Strategist-Resume.pdf';
+  link.download = 'Sai-Vinesh-Goud-Resume.pdf';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
