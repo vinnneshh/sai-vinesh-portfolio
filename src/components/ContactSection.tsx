@@ -54,10 +54,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigateHome }
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${PROFILE_DATA.email}`}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#141413] text-[#fcfcfa] text-sm font-medium hover:bg-[#2c2c2a] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#141413]"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#141413] text-[#fcfcfa] text-sm font-medium hover:bg-[#2c2c2a] transition-colors max-w-full whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#141413]"
             >
-              <Mail className="w-4 h-4" />
-              <span>Send an Email</span>
+              <Mail className="w-4 h-4 shrink-0" />
+              <span className="truncate">Send an Email · {PROFILE_DATA.email}</span>
             </a>
 
             <button

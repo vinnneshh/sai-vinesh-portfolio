@@ -103,13 +103,11 @@ export const PROFILE_DATA = {
   heroStatement: 'I LET THE BRANDS SPEAK',
   heroSubIntroduction:
     'Independent brand strategist exploring positioning, brand architecture, and storytelling.',
-  email: 'hello@yourbrandportfolio.com',
+  email: 'dommatisaivinesh@gmail.com',
   location: 'Available Globally · Remote & Studio Collaborations',
   availabilityNote: 'Open to brand strategy roles, creative collaborations, and advisory work.',
   socialLinks: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com', handle: '/in/your-profile' },
-    { label: 'Behance', href: 'https://www.behance.net', handle: '/your-portfolio' },
-    { label: 'Instagram', href: 'https://www.instagram.com', handle: '@your.handle' },
+    { label: 'WhatsApp', href: 'https://wa.me/918712338335', handle: '+91 8712338335' },
   ],
   customResumeUrl: '/assets/aistudio/SAIVINESHGOUD_RESUMEE_aeb82c75.pdf',
 };
