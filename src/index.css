@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-pixel: "Pixelify Sans", "Outfit", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-forum: "Forum", Georgia, serif;
+  --font-cinzel: "Cinzel", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fcfcfa;
+    color: #141413;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fcfcfa;
+    color: #141413;
+  }
+
+  ::selection {
+    background-color: #141413;
+    color: #fcfcfa;
+  }
+}
+
+@keyframes badgeFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+}
+
+@keyframes badgeFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes badgeFloatC {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(3deg);
+  }
+}
+
+@keyframes neuralFlow {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes synapsePulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.animate-badge-a {
+  animation: badgeFloatA 6.5s ease-in-out infinite;
+}
+
+.animate-badge-b {
+  animation: badgeFloatB 7.2s ease-in-out infinite;
+}
+
+.animate-badge-c {
+  animation: badgeFloatC 8s ease-in-out infinite;
+}
+
+.animate-neural-flow {
+  stroke-dasharray: 28 92;
+  animation: neuralFlow 4.2s linear infinite;
+}
+
+.animate-neural-flow-delayed {
+  stroke-dasharray: 22 98;
+  animation: neuralFlow 5.4s linear infinite reverse;
+}
+
+.animate-synapse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: synapsePulse 3s ease-in-out infinite;
+}
+
+@keyframes pixelStepPulse {
+  0%, 72%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  76% {
+    transform: translate3d(0, -3px, 0);
+    opacity: 0.72;
+  }
+  84% {
+    transform: translate3d(0, 1px, 0);
+    opacity: 0.92;
+  }
+  92% {
+    transform: translate3d(0, -1px, 0);
+    opacity: 1;
+  }
+}
+
+.animate-pixel-step {
+  display: inline-block;
+  animation: pixelStepPulse 4.8s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-badge-a,
+  .animate-badge-b,
+  .animate-badge-c,
+  .animate-neural-flow,
+  .animate-neural-flow-delayed,
+  .animate-synapse,
+  .animate-pixel-step {
+    animation: none !important;
+  }
+}
